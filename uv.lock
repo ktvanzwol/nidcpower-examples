@@ -1,0 +1,48 @@
+version = 1
+revision = 3
+requires-python = ">=3.13"
+
+[[package]]
+name = "hightime"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/37/3466f0022ea7879f48c35b7869b83ccc76ed365f2e12f4cf48555252d76a/hightime-1.0.0.tar.gz", hash = "sha256:480d2a03e2c3ed44916d2406d40ab6d10a276ed7f101619fc3fcc1e00c46aacf", size = 11346, upload-time = "2025-10-02T20:17:53.914Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/f9/3b018f6eec88a35f3cce2103015cb1918b66cc8316ff5c2510ff1c19cb26/hightime-1.0.0-py3-none-any.whl", hash = "sha256:ba86d42976c36451b14e11c736e61f296f9f00dbb79c8488e18d70c6b2dbb395", size = 12610, upload-time = "2025-10-02T20:17:52.845Z" },
+]
+
+[[package]]
+name = "measure-step-response"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "nidcpower" },
+    { name = "plotext" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "nidcpower", specifier = ">=1.5.0" },
+    { name = "plotext", specifier = ">=5.3.2" },
+]
+
+[[package]]
+name = "nidcpower"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hightime" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/97/ed/a3eca100d83560eafca10ffce6fd1a55e58bb83d5d92ae68a907e6704409/nidcpower-1.5.0.tar.gz", hash = "sha256:fd09a3fa118ea44dfc0e6f91995fc0ab0a24d724b5e93ddb93d723a248d62246", size = 118835, upload-time = "2025-07-01T20:16:16.483Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/e6/4324c0e636b48823718d23c46097d878b707b9417cb019c46837148a103a/nidcpower-1.5.0-py3-none-any.whl", hash = "sha256:04e42b5af98dd5df1eccd4859a039cfaa541719b5532d395e922cf60833b8c53", size = 122019, upload-time = "2025-07-01T20:16:15.365Z" },
+]
+
+[[package]]
+name = "plotext"
+version = "5.3.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/d7/f75f397af966fe252d0d34ffd3cae765317fce2134f925f95e7d6725d1ce/plotext-5.3.2.tar.gz", hash = "sha256:52d1e932e67c177bf357a3f0fe6ce14d1a96f7f7d5679d7b455b929df517068e", size = 61967, upload-time = "2024-09-24T15:13:37.728Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f6/1e/12fe7c40cd2099a1f454518754ed229b01beaf3bbb343127f0cc13ce6c22/plotext-5.3.2-py3-none-any.whl", hash = "sha256:394362349c1ddbf319548cfac17ca65e6d5dfc03200c40dfdc0503b3e95a2283", size = 64047, upload-time = "2024-09-24T15:13:36.296Z" },
+]
