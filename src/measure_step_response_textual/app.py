@@ -63,51 +63,72 @@ class StepResponseTextualApp(App[None]):
     def compose(self) -> ComposeResult:
         """Compose the full application layout and controls."""
         with Horizontal(id="app-layout"):
-            with Vertical(id="sidebar"):
-                yield Label("Configuration", classes="section-title")
+            sidebar = Vertical(id="sidebar")
+            sidebar.border_title = " Configuration "
+            with sidebar:
                 with VerticalScroll(id="controls"):
-                    yield Label("Resource Name")
-                    yield Input(value=DEFAULT_RESOURCE_NAME, id="resource-name")
+                    with Horizontal(classes="control-row"):
+                        yield Label("Resource Name", classes="control-label")
+                        yield Input(value=DEFAULT_RESOURCE_NAME, id="resource-name")
+                        yield Static("", classes="control-unit")
 
-                    yield Label("Channel Number")
-                    yield Input(value=str(DEFAULT_CHANNEL_NUMBER), id="channel-number")
+                    with Horizontal(classes="control-row"):
+                        yield Label("Channel Number", classes="control-label")
+                        yield Input(value=str(DEFAULT_CHANNEL_NUMBER), id="channel-number")
+                        yield Static("", classes="control-unit")
 
-                    yield Label("Voltage Level 1 (V)")
-                    yield Input(value=str(DEFAULT_VOLTAGE_LEVEL_1), id="voltage-level-1")
+                    with Horizontal(classes="control-row"):
+                        yield Label("Voltage Level 1", classes="control-label")
+                        yield Input(value=str(DEFAULT_VOLTAGE_LEVEL_1), id="voltage-level-1")
+                        yield Static("V", classes="control-unit")
 
-                    yield Label("Voltage Level 2 (V)")
-                    yield Input(value=str(DEFAULT_VOLTAGE_LEVEL_2), id="voltage-level-2")
+                    with Horizontal(classes="control-row"):
+                        yield Label("Voltage Level 2", classes="control-label")
+                        yield Input(value=str(DEFAULT_VOLTAGE_LEVEL_2), id="voltage-level-2")
+                        yield Static("V", classes="control-unit")
 
-                    yield Label("Voltage Level Range (V)")
-                    yield Input(
-                        value=str(DEFAULT_VOLTAGE_LEVEL_RANGE),
-                        id="voltage-level-range",
-                    )
+                    with Horizontal(classes="control-row"):
+                        yield Label("Voltage Level Range", classes="control-label")
+                        yield Input(
+                            value=str(DEFAULT_VOLTAGE_LEVEL_RANGE),
+                            id="voltage-level-range",
+                        )
+                        yield Static("V", classes="control-unit")
 
-                    yield Label("Current Limit (A)")
-                    yield Input(value=str(DEFAULT_CURRENT_LIMIT), id="current-limit")
+                    with Horizontal(classes="control-row"):
+                        yield Label("Current Limit", classes="control-label")
+                        yield Input(value=str(DEFAULT_CURRENT_LIMIT), id="current-limit")
+                        yield Static("A", classes="control-unit")
 
-                    yield Label("Current Limit Range (A)")
-                    yield Input(
-                        value=str(DEFAULT_CURRENT_LIMIT_RANGE),
-                        id="current-limit-range",
-                    )
+                    with Horizontal(classes="control-row"):
+                        yield Label("Current Limit Range", classes="control-label")
+                        yield Input(
+                            value=str(DEFAULT_CURRENT_LIMIT_RANGE),
+                            id="current-limit-range",
+                        )
+                        yield Static("A", classes="control-unit")
 
-                    yield Label("Aperture Time (s)")
-                    yield Input(value=str(DEFAULT_APERTURE_TIME), id="aperture-time")
+                    with Horizontal(classes="control-row"):
+                        yield Label("Aperture Time", classes="control-label")
+                        yield Input(value=str(DEFAULT_APERTURE_TIME), id="aperture-time")
+                        yield Static("s", classes="control-unit")
 
-                    yield Label("Measurement Record Length")
-                    yield Input(
-                        value=str(DEFAULT_MEASUREMENT_RECORD_LENGTH),
-                        id="measurement-record-length",
-                    )
+                    with Horizontal(classes="control-row"):
+                        yield Label("Record Length", classes="control-label")
+                        yield Input(
+                            value=str(DEFAULT_MEASUREMENT_RECORD_LENGTH),
+                            id="measurement-record-length",
+                        )
+                        yield Static("pts", classes="control-unit")
 
-                    yield Label("Transient Response")
-                    yield Select[str](
-                        self._transient_response_options(),
-                        value=DEFAULT_TRANSIENT_RESPONSE.name,
-                        id="transient-response",
-                    )
+                    with Horizontal(classes="control-row"):
+                        yield Label("Transient Response", classes="control-label")
+                        yield Select[str](
+                            self._transient_response_options(),
+                            value=DEFAULT_TRANSIENT_RESPONSE.name,
+                            id="transient-response",
+                        )
+                        yield Static("", classes="control-unit")
 
                 with Container(id="run-area"):
                     yield Static("Status: idle", id="status")

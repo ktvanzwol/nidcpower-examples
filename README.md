@@ -28,7 +28,7 @@ Use this version when you want:
 
 Features:
 
-- Sidebar configuration widgets for all top-level measurement constants.
+- Compact two-column sidebar controls for all top-level measurement constants.
 - Two stacked `textual-plotext` charts (voltage on top, current on bottom).
 - Run button workflow with status updates and inline validation.
 - Synchronous acquisition flow to mirror the proof-of-concept measurement path.
