@@ -29,9 +29,13 @@ Use this version when you want:
 Features:
 
 - Compact two-column sidebar controls for all top-level measurement constants.
+- Resource selector auto-populated from detected NI-DCPower device names at startup.
 - Two stacked `textual-plotext` charts (voltage on top, current on bottom).
 - Run button workflow with status updates and inline validation.
 - Synchronous acquisition flow to mirror the proof-of-concept measurement path.
+
+If no NI-DCPower resources are detected, the app shows a clear status and disables
+the Run button.
 
 ## How to Run
 

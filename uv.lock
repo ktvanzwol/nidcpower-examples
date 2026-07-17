@@ -207,6 +207,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "nidcpower" },
+    { name = "nimodinst" },
     { name = "plotext" },
     { name = "textual" },
     { name = "textual-plotext" },
@@ -221,6 +222,7 @@ dev = [
 requires-dist = [
     { name = "ni-python-styleguide", marker = "extra == 'dev'", specifier = ">=0.5.0" },
     { name = "nidcpower", specifier = ">=1.5.0" },
+    { name = "nimodinst", specifier = ">=1.4.9" },
     { name = "plotext", specifier = ">=5.3.2" },
     { name = "textual", specifier = ">=8.2.8" },
     { name = "textual-plotext", specifier = ">=1.0.1" },
@@ -271,6 +273,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/97/ed/a3eca100d83560eafca10ffce6fd1a55e58bb83d5d92ae68a907e6704409/nidcpower-1.5.0.tar.gz", hash = "sha256:fd09a3fa118ea44dfc0e6f91995fc0ab0a24d724b5e93ddb93d723a248d62246", size = 118835, upload-time = "2025-07-01T20:16:16.483Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a7/e6/4324c0e636b48823718d23c46097d878b707b9417cb019c46837148a103a/nidcpower-1.5.0-py3-none-any.whl", hash = "sha256:04e42b5af98dd5df1eccd4859a039cfaa541719b5532d395e922cf60833b8c53", size = 122019, upload-time = "2025-07-01T20:16:15.365Z" },
+]
+
+[[package]]
+name = "nimodinst"
+version = "1.4.9"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hightime" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e8/34/a136d110ce5a68e105127fff2dad7523f9a76d321d48c77a16737eaebf0f/nimodinst-1.4.9.tar.gz", hash = "sha256:e0c64d581466e6d146cd5c20376f2595f7fa1a98ac8cdbed98646d1acd8405b3", size = 17531, upload-time = "2025-02-26T22:27:21.516Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/22/b5/02c4fd1f9541e648092f20e1aefd41a91780051035fb669ca877160da257/nimodinst-1.4.9-py3-none-any.whl", hash = "sha256:d9497c3d2306d543da2f8feb1e0b8f74379169e5543c86520f8f5f2347dfc299", size = 17602, upload-time = "2025-02-26T22:27:04.687Z" },
 ]
 
 [[package]]

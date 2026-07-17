@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
+import nimodinst
 from hightime import timedelta
 from nidcpower import (
     ApertureTimeUnits,
@@ -35,6 +36,7 @@ DEFAULT_CURRENT_LIMIT_RANGE = DEFAULT_CURRENT_LIMIT
 DEFAULT_APERTURE_TIME = 0.0
 DEFAULT_MEASUREMENT_RECORD_LENGTH = 2000
 DEFAULT_TRANSIENT_RESPONSE = TransientResponse.NORMAL
+NIDCPPOWER_DRIVER_NAME = "nidcpower"
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,11 @@ class StepResponseTextualApp(App[None]):
     TITLE = "NI-DCPower Step Response"
     SUB_TITLE = "Textual Primary Example"
 
+    def __init__(self) -> None:
+        """Initialize app state used by startup resource discovery."""
+        super().__init__()
+        self._resource_names: list[str] = []
+
     def compose(self) -> ComposeResult:
         """Compose the full application layout and controls."""
         with Horizontal(id="app-layout"):
@@ -69,7 +76,11 @@ class StepResponseTextualApp(App[None]):
                 with VerticalScroll(id="controls"):
                     with Horizontal(classes="control-row"):
                         yield Label("Resource Name", classes="control-label")
-                        yield Input(value=DEFAULT_RESOURCE_NAME, id="resource-name")
+                        yield Select[str](
+                            [("Discovering...", Select.BLANK)],
+                            value=Select.BLANK,
+                            id="resource-name",
+                        )
                         yield Static("", classes="control-unit")
 
                     with Horizontal(classes="control-row"):
@@ -145,6 +156,55 @@ class StepResponseTextualApp(App[None]):
                 current_plot.border_title = "Current Step Response"
                 yield current_plot
 
+    def on_mount(self) -> None:
+        """Populate resource selector from NI-ModInst once on startup."""
+        self._initialize_resource_selector()
+
+    def _initialize_resource_selector(self) -> None:
+        """Load NI-DCPower resources and configure selector/run-state."""
+        selector = self.query_one("#resource-name", Select)
+        run_button = self.query_one("#run", Button)
+
+        resource_names, discovery_error = self._discover_resource_names()
+        self._resource_names = resource_names
+
+        if resource_names:
+            selector.set_options([(name, name) for name in resource_names])
+            default_resource = DEFAULT_RESOURCE_NAME if DEFAULT_RESOURCE_NAME in resource_names else resource_names[0]
+            selector.value = default_resource
+            run_button.disabled = False
+            self._set_status(f"Status: ready ({len(resource_names)} resource(s) found)")
+            return
+
+        selector.set_options([("No NI-DCPower resources found", Select.BLANK)])
+        selector.value = Select.BLANK
+        run_button.disabled = True
+
+        if discovery_error:
+            self._set_status(f"Status: no resources found ({discovery_error})")
+            return
+        self._set_status("Status: no resources found")
+
+    def _discover_resource_names(self) -> tuple[list[str], str | None]:
+        """Query NI-ModInst for NI-DCPower device names used by nidcpower.Session."""
+        try:
+            with nimodinst.Session(NIDCPPOWER_DRIVER_NAME) as session:
+                resource_names: set[str] = set()
+                # nimodinst 1.4.9 returns an iterator object without __iter__.
+                device_iterator = session.__iter__()
+                while True:
+                    try:
+                        device = next(device_iterator)
+                    except StopIteration:
+                        break
+                    if device.device_name:
+                        resource_names.add(device.device_name)
+
+                sorted_resource_names = sorted(resource_names)
+            return sorted_resource_names, None
+        except Exception as exc:  # noqa: BLE001
+            return [], str(exc)
+
     def on_button_pressed(self, event: Button.Pressed) -> None:
         """Handle run requests from the sidebar action button."""
         if event.button.id == "quit":
@@ -178,8 +238,8 @@ class StepResponseTextualApp(App[None]):
 
     def _read_config(self) -> StepResponseConfig:
         """Parse and validate sidebar control values into a typed config object."""
-        resource_name = self.query_one("#resource-name", Input).value.strip()
-        if not resource_name:
+        resource_name = self.query_one("#resource-name", Select).value
+        if resource_name is Select.BLANK:
             raise ValueError("resource name is required")
 
         transient_response_name = self.query_one("#transient-response", Select).value
@@ -191,7 +251,7 @@ class StepResponseTextualApp(App[None]):
             raise ValueError("measurement record length must be greater than zero")
 
         return StepResponseConfig(
-            resource_name=resource_name,
+            resource_name=str(resource_name),
             channel_number=self._parse_int("#channel-number"),
             voltage_level_1=self._parse_float("#voltage-level-1"),
             voltage_level_2=self._parse_float("#voltage-level-2"),
