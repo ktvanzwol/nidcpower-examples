@@ -132,7 +132,9 @@ class StepResponseTextualApp(App[None]):
 
                 with Container(id="run-area"):
                     yield Static("Status: idle", id="status")
-                    yield Button("Run", id="run", variant="success")
+                    with Horizontal(id="button-row"):
+                        yield Button("Quit", id="quit", variant="error")
+                        yield Button("Run", id="run", variant="success")
 
             with Vertical(id="plots"):
                 voltage_plot = PlotextPlot(id="voltage-plot")
@@ -145,6 +147,9 @@ class StepResponseTextualApp(App[None]):
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         """Handle run requests from the sidebar action button."""
+        if event.button.id == "quit":
+            self.exit()
+            return
         if event.button.id != "run":
             return
 

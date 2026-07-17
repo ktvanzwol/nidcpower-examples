@@ -59,8 +59,18 @@ Screen {
     padding-bottom: 0;
 }
 
+#button-row {
+    height: auto;
+    layout: horizontal;
+}
+
+#quit {
+    width: 1fr;
+    margin-right: 1;
+}
+
 #run {
-    width: 100%;
+    width: 1fr;
 }
 
 #plots {
