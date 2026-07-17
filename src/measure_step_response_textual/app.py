@@ -190,13 +190,7 @@ class StepResponseTextualApp(App[None]):
         try:
             with nimodinst.Session(NIDCPPOWER_DRIVER_NAME) as session:
                 resource_names: set[str] = set()
-                # nimodinst 1.4.9 returns an iterator object without __iter__.
-                device_iterator = session.__iter__()
-                while True:
-                    try:
-                        device = next(device_iterator)
-                    except StopIteration:
-                        break
+                for device in session:
                     if device.device_name:
                         resource_names.add(device.device_name)
 
