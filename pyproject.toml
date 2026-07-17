@@ -1,7 +1,7 @@
 [project]
-name = "nidcpower-exaples"
+name = "measure-step-response-textual"
 version = "0.1.0"
-description = "Collection of Python NI DCPower Examples"
+description = "NI-DCPower step response measurement example with a Textual TUI"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -10,3 +10,29 @@ dependencies = [
     "textual>=8.2.8",
     "textual-plotext>=1.0.1",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "ni-python-styleguide>=0.5.0",
+]
+
+[project.scripts]
+measure-step-response-textual = "measure_step_response_textual:main"
+
+[build-system]
+requires = ["uv_build>=0.9.2,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = true
+
+[tool.uv.build-backend]
+module-root = "src"
+module-name = "measure_step_response_textual"
+source-include = [
+    "src/**",
+    "README.md",
+]
+
+[tool.black]
+line-length = 100

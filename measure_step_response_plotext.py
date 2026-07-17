@@ -1,3 +1,5 @@
+"""Plotext proof-of-concept for NI-DCPower step response measurement."""
+
 import plotext as plt
 from hightime import timedelta
 from nidcpower import (
@@ -16,12 +18,15 @@ VOLTAGE_LEVEL_2 = 1.0
 VOLTAGE_LEVEL_RANGE = max(VOLTAGE_LEVEL_1, VOLTAGE_LEVEL_2)
 CURRENT_LIMIT = 0.01
 CURRENT_LIMIT_RANGE = CURRENT_LIMIT
-APERTURE_TIME = 0.0  # Use 0 for smallest aperture time supported by the SMU (highest time resolution)
+# Use 0 for smallest aperture time supported by the SMU
+# (highest time resolution).
+APERTURE_TIME = 0.0
 MEASUREMENT_RECORD_LENGTH = 2000
 TRANSIENT_RESPONSE = TransientResponse.NORMAL
 
 
 def main():
+    """Configure NI-DCPower, measure the step response, and render plotext charts."""
     channel_resource_name = f"{RESOURCE_NAME}/{CHANNEL_NUMBER}"
     with Session(channel_resource_name, reset=True) as session:
         session.source_mode = SourceMode.SEQUENCE
@@ -37,7 +42,8 @@ def main():
 
         # Create a sequence of voltage levels to apply
         values = [
-            # duplicate the first voltage level to ensure the SMU starts at the initial voltage level
+            # Duplicate the first voltage level so the SMU starts
+            # at the initial voltage level.
             VOLTAGE_LEVEL_1,
             VOLTAGE_LEVEL_1,
             VOLTAGE_LEVEL_2,
