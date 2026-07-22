@@ -1,4 +1,4 @@
-# NI-DCPower Step Response Examples
+# NI-DCPower Step Response Example with a terminal UI (TUI)
 
 ## Project Overview
 
@@ -25,6 +25,8 @@ Use this version when you want:
 ## Primary Example: Textual TUI
 
 `measure_step_response_textual` is the recommended interactive example.
+
+![Example Textual TUI](assets/nidcpower-tui.png)
 
 Features:
 
